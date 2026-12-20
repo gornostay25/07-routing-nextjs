@@ -12,21 +12,21 @@ import FilterNotesClient from "./Notes.client";
 const PER_PAGE = 12;
 
 type Props = {
-  params: Promise<{ tag?: string[] }>;
+  params: Promise<{ slug?: string[] }>;
 };
 
 async function FilterNotesWithPrefetch({ params }: Props) {
-  const { tag: tagSegments } = await params;
+  const { slug: slugSegments } = await params;
 
-  if (!tagSegments?.length) {
+  if (!slugSegments?.length) {
     redirect("/notes/filter/all");
   }
 
-  if (!isValidFilterPath(tagSegments)) {
+  if (!isValidFilterPath(slugSegments)) {
     notFound();
   }
 
-  const filterTag = resolveFilterTag(tagSegments);
+  const filterTag = resolveFilterTag(slugSegments);
   const filterKey = filterTag ?? "all";
   const queryClient = getQueryClient();
 

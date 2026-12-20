@@ -20,7 +20,7 @@ const PER_PAGE = 12;
 
 export default function FilterNotesClient() {
   const params = useParams();
-  const tagSegments = params.tag as string[] | undefined;
+  const tagSegments = params.slug as string[] | undefined;
   const filterTag = resolveFilterTag(tagSegments);
   const filterKey = filterTag ?? "all";
 
